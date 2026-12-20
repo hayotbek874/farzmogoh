@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.ttf binary
+*.png binary
+*.mp4 binary
+*.wasm binary
+*.traineddata binary
+assets/ocr/*.js -text linguist-vendored

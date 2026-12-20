@@ -1,0 +1,8 @@
+<svg viewBox="0 0 112 108" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="glass"><stop stop-color="#b5b8df"/><stop offset=".25" stop-color="#fff"/><stop offset=".7" stop-color="#f4f5ff"/><stop offset="1" stop-color="#bcc0e5"/></linearGradient>
+ <g id="v"><path d="M8 8h27v12l7 8q2 3 2 9v38q0 6-6 6H6q-6 0-6-6V37q0-6 2-9l6-8Z" fill="url(#glass)"/><rect x="4" width="35" height="16" rx="4" fill="currentColor"/><path fill="currentColor" d="M0 39h44v29H0z"/><path d="M15 53h14M22 46v14" stroke="white" stroke-width="5"/></g>
+</defs>
+<ellipse cx="55" cy="94" rx="50" ry="7" fill="#56489c" opacity=".1"/>
+<use href="#v" transform="translate(8 12) rotate(-8 22 45)" color="#20b7a3"/><use href="#v" transform="translate(55 7) rotate(8 22 45)" color="#7252dd"/>
+</svg>

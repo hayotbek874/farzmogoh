@@ -1,0 +1,24 @@
+# Mahalliy sozlamalar
+.kiro/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Shaxsiy konfiguratsiya va kalitlar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Qayta yaratiladigan fayllar
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.log
+*.zip

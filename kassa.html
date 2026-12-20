@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="FarmOgoh bir kishiga tanlangan dorilarda takroriy faol moddalarni topadi va ikki flakon yorlig‘idagi miqdorlarni solishtiradi. Namoyish uchun.">
+  <title>FarmOgoh · Dorixona kassasi</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="src/styles.css">
+  <script src="src/icons.js" defer></script>
+  <script src="src/catalog.js" defer></script>
+  <script src="src/check.js" defer></script>
+  <script src="src/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="shell topbar">
+      <a class="brand" href="index.html" aria-label="FarmOgoh bosh sahifasi" title="Dorilarimga qaytish"><img src="assets/mark.svg" alt="">Farm<span>Ogoh</span></a>
+      <nav aria-label="Asosiy bo‘limlar">
+        <button id="register" aria-pressed="true"><i data-icon="Store"></i>Kassa</button>
+        <button id="compare" aria-pressed="false"><i data-icon="Compare"></i>Flakonlar</button>
+        <button id="base" aria-pressed="false"><i data-icon="BookOpen"></i>Dori bazasi</button>
+      </nav>
+      <div class="tools">
+        <span class="mode"><b></b>Demo rejimi</span>
+        <button id="demo" class="btn"><i data-icon="RotateCcw"></i><span id="demo-label">Namuna savat</span></button>
+        <button id="help" aria-label="Qo‘llanma" title="Qo‘llanma"><i data-icon="CircleHelp"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <section class="products">
+      <div class="heading">
+        <h1 id="page-title">Dori vositalari</h1>
+        <div id="views" aria-label="Ko‘rinish">
+          <button id="grid" aria-label="Kartalar" title="Kartalar" aria-pressed="true"><i data-icon="LayoutGrid"></i></button>
+          <button id="list" aria-label="Ro‘yxat" title="Ro‘yxat" aria-pressed="false"><i data-icon="List"></i></button>
+        </div>
+      </div>
+      <form id="find" role="search">
+        <i data-icon="Search"></i>
+        <input id="search" aria-label="Dori yoki faol moddani qidirish" type="text" autocomplete="off" maxlength="100" placeholder="Dori nomi, faol modda yoki kod..." spellcheck="false">
+        <kbd id="key">/</kbd>
+        <button type="button" id="reset-query" aria-label="Qidiruvni tozalash" hidden><i data-icon="X"></i></button>
+        <button type="button" id="codes" title="Namuna kodlari" aria-label="Namuna kodlari"><i data-icon="ScanBarcode"></i></button>
+      </form>
+      <div id="filters" aria-label="Dori shaklini tanlang"></div>
+      <div id="catalog" class="cards"></div>
+      <div id="database" hidden></div>
+      <p class="footnote"><i data-icon="Info"></i>Qadoq rasmlari va F01–F09 kodlari namoyish uchun.</p>
+    </section>
+    <aside id="basket" tabindex="-1" aria-label="Savat">
+      <div class="basket-head">
+        <i data-icon="ShoppingBasket"></i><h2>Savat</h2><span id="counter">2</span>
+        <button id="clear"><i data-icon="Trash2"></i>Tozalash</button>
+      </div>
+      <div id="items"></div>
+      <div id="result" aria-live="polite" tabindex="-1"></div>
+      <div class="notice"><i data-icon="ShieldCheck"></i><span>Faqat faol moddalar solishtiriladi. Yakuniy qarorni farmatsevt qabul qiladi.</span></div>
+    </aside>
+  </main>
+  <button id="jump" class="hide" aria-controls="basket"><i data-icon="ShoppingBasket"></i><span>Savat</span><span id="jump-state"></span><i data-icon="ChevronRight"></i></button>
+  <main class="shell comparison" id="comparison" aria-labelledby="compare-title" hidden>
+    <h1 id="compare-title">Bir xil hajmda qancha ibuprofen bor?</h1>
+    <p class="compare-intro">Dorini berishdan oldin avvalgi va yangi flakonni tanlang.</p>
+    <div class="bottles">
+      <section class="bottle-panel">
+        <label for="previous">Avvalgi flakon</label>
+        <div class="choice"><select id="previous"></select><i data-icon="ChevronDown"></i></div>
+        <div id="previous-label" class="bottle-label"></div>
+      </section>
+      <button class="swap" id="swap" aria-label="Flakonlar o‘rnini almashtirish" title="Flakonlar o‘rnini almashtirish"><i data-icon="Compare"></i></button>
+      <section class="bottle-panel">
+        <label for="next">Yangi flakon</label>
+        <div class="choice"><select id="next"></select><i data-icon="ChevronDown"></i></div>
+        <div id="next-label" class="bottle-label"></div>
+      </section>
+    </div>
+    <section id="comparison-result" role="status" aria-live="polite" aria-atomic="true"></section>
+    <div class="comparison-note"><i data-icon="Info"></i><span>5 ml faqat yorliqlarni taqqoslash uchun olingan. FarmOgoh qabul miqdorini belgilamaydi va doza oshganini tasdiqlamaydi.</span></div>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-in">
+      <button class="icon-btn close" aria-label="Yopish" data-action="close"><i data-icon="X"></i></button>
+      <div id="details"></div>
+    </div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>FarmOgoh uchun brauzerda JavaScript’ni yoqing.</noscript>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#563dcc">
+  <meta name="description" content="FarmOgoh demo. Dorilardagi takroriy faol moddalarni toping va flakon yorliqlarini solishtiring.">
+  <title>FarmOgoh · Dorilarim</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="apple-touch-icon" href="assets/app-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="src/mobile.css">
+  <script defer src="src/icons.js"></script>
+  <script defer src="src/catalog.js"></script>
+  <script defer src="src/check.js"></script>
+  <script defer src="src/labels.js"></script>
+  <script defer src="src/scanner.js"></script>
+  <script defer src="src/mobile.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a href="#home" class="logo" aria-label="FarmOgoh bosh sahifasi"><img src="assets/mark.svg" alt="">Farm<span>Ogoh</span></a>
+      <nav aria-label="Bo‘limlar">
+        <a href="#home" aria-current="page"><i data-icon="Pill"></i>Dorilarim</a>
+        <a href="#compare"><i data-icon="Compare"></i>Flakonlar</a>
+        <a href="#catalog"><i data-icon="BookOpen"></i>Dori bazasi</a>
+      </nav>
+      <div class="tools">
+        <button id="install" class="round" aria-label="Ilovani o‘rnatish" title="Ilovani o‘rnatish"><i data-icon="Download"></i></button>
+        <button id="guide" class="round" aria-label="Yordam" title="Yordam"><i data-icon="CircleHelp"></i></button>
+        <a class="register" href="kassa.html"><i data-icon="Store"></i>Kassa</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>FarmOgoh ishlashi uchun JavaScript’ni yoqing.</noscript>
+    <section id="hero">
+      <div class="intro">
+        <span class="tag"><span></span>Demo · 9 ta dori, 2 ta flakon</span>
+        <h1>Dorilarimni tekshirish</h1>
+        <p>Bir kishiga tanlangan dorilarda qaysi faol moddalar takrorlanishini ko‘ring.</p>
+        <button type="button" class="scan" data-scan="home"><i data-icon="Camera"></i>Qadoqni skanerlash</button>
+      </div>
+      <img class="hero-art" src="assets/scan.svg" alt="">
+    </section>
+    <div id="workspace">
+      <aside id="selection" aria-labelledby="selection-title">
+        <div class="panel">
+          <div class="panel-top">
+            <h2 id="selection-title"><i data-icon="Clipboard"></i>Tanlangan dorilar</h2>
+            <span id="count">0</span>
+            <button id="clear" class="round" title="Ro‘yxatni tozalash" aria-label="Ro‘yxatni tozalash" hidden><i data-icon="Trash2"></i></button>
+          </div>
+          <div id="selected"></div>
+          <div id="result" role="status" aria-live="polite" aria-atomic="true"></div>
+        </div>
+        <a class="shortcut" href="#compare">
+          <img src="assets/bottles.svg" alt="">
+          <span><strong>Flakonlarni solishtirish</strong><small>Bir xil hajmdagi farqni ko‘ring</small></span>
+          <i data-icon="ChevronRight"></i>
+        </a>
+      </aside>
+      <section class="chooser">
+        <div class="row">
+          <h2 id="chooser-title">Dori tanlang</h2>
+          <button id="try" class="link"><i data-icon="RotateCcw"></i>Namunani sinash</button>
+        </div>
+        <p id="library-note" hidden>9 ta namuna. Tarkib va manbani ko‘rish uchun dori nomini bosing.</p>
+        <form id="find" role="search">
+          <i data-icon="Search"></i>
+          <input type="search" id="search" placeholder="Dori nomi, faol modda yoki kod" aria-label="Dori qidirish" autocomplete="off" maxlength="100">
+          <button type="button" id="erase" hidden aria-label="Qidiruvni tozalash"><i data-icon="X"></i></button>
+        </form>
+        <div id="forms" role="group" aria-label="Dori shakli"></div>
+        <div id="products"></div>
+      </section>
+    </div>
+    <section id="compare" hidden>
+      <div class="row">
+        <h1>Flakonlarni solishtirish</h1>
+        <button id="compare-demo" class="link"><i data-icon="RotateCcw"></i>Namuna</button>
+      </div>
+      <p>Ikki flakonni tanlang. Demo faqat Ibufen va Ibufen Forte yorliqlarini solishtiradi.</p>
+      <div class="bottle-grid">
+        <section id="previous" class="panel"></section>
+        <button id="swap" aria-label="Flakonlar o‘rnini almashtirish" title="O‘rnini almashtirish"><i data-icon="Compare"></i></button>
+        <section id="next" class="panel"></section>
+      </div>
+      <div id="diff" role="status" aria-live="polite"></div>
+      <p class="hint">5 ml faqat yorliqlarni solishtirish uchun. Qabul miqdorini mutaxassis bilan aniqlashtiring.</p>
+    </section>
+    <footer><i data-icon="Info"></i><span>O‘quv namoyishi. FarmOgoh doza oshganini, allergiyani yoki dorilarning o‘zaro ta’sirini aniqlamaydi.</span></footer>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="inside">
+      <button class="round close" data-close aria-label="Yopish"><i data-icon="X"></i></button>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>
